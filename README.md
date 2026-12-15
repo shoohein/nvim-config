@@ -74,6 +74,7 @@ git clone git@p.github.com:shoohein/nvim-config.git ~/.config/nvim
 | `<leader>t`  | 下ターミナルパネルの開閉トグル |
 | `Esc` / `jj` | Terminal modeからNormal modeへ |
 | `<leader>ut` | 背景の透明化を切り替え         |
+| `<leader>um` | ミニマップの表示を切り替え     |
 | `<C-h>`      | 左のwindowへ                   |
 | `<C-j>`      | 下のwindowへ                   |
 | `<C-k>`      | 上のwindowへ                   |
