@@ -4,7 +4,8 @@ Neovim設定です。
 
 ## 前提
 
-- Neovim 0.11以上
+- Neovim 0.12以上
+- Tree-sitter CLI 0.26.1以上
 - Git（lazy.nvimによるプラグイン取得・更新に必須）
 - [ripgrep](https://github.com/BurntSushi/ripgrep)
 - [Nerd Font](https://www.nerdfonts.com/)（アイコン表示に推奨）
