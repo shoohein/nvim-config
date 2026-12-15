@@ -55,6 +55,10 @@ return {
       desc = "Show cursor diagnostics in a rounded float",
     })
 
+    vim.keymap.set("n", "<leader>uh", function()
+      require("config.lsp.inlay_hint").toggle()
+    end, { desc = "Toggle Inlay Hints" })
+
     vim.api.nvim_create_autocmd("LspAttach", {
       callback = function(args)
         local map = function(keys, func, desc, mode)
@@ -67,10 +71,6 @@ return {
         map("gy", require("telescope.builtin").lsp_type_definitions, "Go to Type Definition")
         map("<leader>ds", require("telescope.builtin").lsp_document_symbols, "Document Symbols")
         map("<leader>ws", require("telescope.builtin").lsp_workspace_symbols, "Workspace Symbols")
-        map("<leader>uh", function()
-          local bufnr = args.buf
-          vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
-        end, "Toggle Inlay Hints")
         map("K", function()
           vim.lsp.buf.hover({ border = "rounded" })
         end, "Hover")
