@@ -2,14 +2,12 @@ return {
   "akinsho/toggleterm.nvim",
   version = "*",
   keys = {
-    { "<leader>t", "<cmd>ToggleTerm<cr>", desc = "Toggle terminal panel" },
+    { "<leader>tt", function() require("config.toggleterm").toggle() end, desc = "Toggle terminal" },
+    { "<leader>th", function() require("config.toggleterm").toggle("horizontal") end, desc = "Terminal below" },
+    { "<leader>tv", function() require("config.toggleterm").toggle("vertical") end, desc = "Terminal on the right" },
+    { "<leader>tf", function() require("config.toggleterm").toggle("float") end, desc = "Floating terminal" },
   },
-  opts = {
-    direction = "horizontal",
-    size = 15,
-    shade_terminals = false,
-    start_in_insert = true,
-    persist_mode = true,
-    close_on_exit = true,
-  },
+  opts = function()
+    return require("config.toggleterm").opts
+  end,
 }
