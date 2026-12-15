@@ -40,10 +40,6 @@ return {
       },
     })
 
-    vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
-    vim.lsp.handlers["textDocument/signatureHelp"] =
-      vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
-
     vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
       callback = function()
         if vim.fn.mode() ~= "n" then
@@ -75,8 +71,12 @@ return {
           local bufnr = args.buf
           vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
         end, "Toggle Inlay Hints")
-        map("K", vim.lsp.buf.hover, "Hover")
-        map("<C-s>", vim.lsp.buf.signature_help, "Signature Help", { "n", "i" })
+        map("K", function()
+          vim.lsp.buf.hover({ border = "rounded" })
+        end, "Hover")
+        map("<C-s>", function()
+          vim.lsp.buf.signature_help({ border = "rounded" })
+        end, "Signature Help", { "n", "i" })
         map("<leader>rn", vim.lsp.buf.rename, "Rename")
         map("<leader>ca", vim.lsp.buf.code_action, "Code Action", { "n", "v" })
         map("<leader>d", vim.diagnostic.open_float, "Diagnostics")
