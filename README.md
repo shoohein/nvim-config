@@ -8,6 +8,7 @@ Neovim設定です。
 - Tree-sitter CLI 0.26.1以上
 - Git（lazy.nvimによるプラグイン取得・更新に必須）
 - [ripgrep](https://github.com/BurntSushi/ripgrep)
+- [Yazi](https://github.com/sxyazi/yazi)（`<leader>fy` を使う場合は `yazi` と `ya` が必要）
 - [Nerd Font](https://www.nerdfonts.com/)（アイコン表示に推奨）
 
 ## セットアップ
@@ -25,6 +26,7 @@ git clone git@p.github.com:shoohein/nvim-config.git ~/.config/nvim
 | プラグイン管理                 | lazy.nvim            |
 | ファイラ                       | neo-tree             |
 | 編集型ファイラ                 | oil.nvim             |
+| リポジトリの探索               | yazi.nvim            |
 | ファジーファインダ             | Telescope            |
 | シンタックスハイライト         | nvim-treesitter      |
 | 補完                           | blink.cmp            |
@@ -49,13 +51,17 @@ git clone git@p.github.com:shoohein/nvim-config.git ~/.config/nvim
 
 ### ファイル・検索
 
+`<leader>fy`、`<leader>ff`、`<leader>fg` は現在のファイルが属するGitリポジトリのルートを起点にします。Git管理外では作業ディレクトリを使います。
+
 | キー         | 動作                           |
 | ------------ | ------------------------------ |
 | `<leader>e`  | Neo-treeの表示切り替え         |
 | `<leader>E`  | Neo-treeで現在のファイルを表示 |
 | `<leader>ge` | Neo-treeで変更ファイルのみ表示 |
 | `-`          | 親ディレクトリを開く           |
+| `<leader>fy` | Yaziでファイルを探す           |
 | `<leader>ff` | ファイル検索                   |
+| `<leader>fr` | 最近開いたファイル一覧         |
 | `<leader>fg` | テキスト検索                   |
 | `<leader>fb` | バッファ一覧                   |
 | `<leader>fh` | ヘルプタグ検索                 |
