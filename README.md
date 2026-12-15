@@ -77,7 +77,10 @@ git clone git@p.github.com:shoohein/nvim-config.git ~/.config/nvim
 
 | キー         | 動作                           |
 | ------------ | ------------------------------ |
-| `<leader>t`  | 下ターミナルパネルの開閉トグル |
+| `<leader>tt` | 前回の配置で開閉（初回は浮動） |
+| `<leader>th` | 下に水平分割して開閉           |
+| `<leader>tv` | 右に垂直分割して開閉           |
+| `<leader>tf` | フローティングで開閉           |
 | `Esc` / `jj` | Terminal modeからNormal modeへ |
 | `<leader>ut` | 背景の透明化を切り替え         |
 | `<leader>um` | ミニマップの表示を切り替え     |
@@ -101,7 +104,7 @@ git clone git@p.github.com:shoohein/nvim-config.git ~/.config/nvim
 | `<leader>ca` | コードアクション（Normal/Visual） |
 | `<leader>ds` | 文書シンボル一覧（Telescope）     |
 | `<leader>ws` | ワークスペースシンボル検索        |
-| `<leader>th` | インレイヒント表示の切り替え      |
+| `<leader>uh` | インレイヒント表示の切り替え      |
 
 ### 診断
 
