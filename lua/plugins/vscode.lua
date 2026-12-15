@@ -9,9 +9,7 @@ return {
       italic_inlayhints = true,
       underline_links = true,
       terminal_colors = true,
-      group_overrides = {
-        DiagnosticUnnecessary = { fg = "#898989" },
-      },
+      group_overrides = require("config.vscode"),
     })
     vim.o.background = "dark"
     vim.cmd.colorscheme("vscode")
