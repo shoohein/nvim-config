@@ -1,1 +1,1 @@
-return { "clang_format" }
+return { "clang-format" }
