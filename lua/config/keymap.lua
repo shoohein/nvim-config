@@ -8,9 +8,22 @@ vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Move to lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Move to upper window" })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Move to right window" })
 
-vim.keymap.set("t", "<C-h>", "<C-\\><C-n><C-w>h", { desc = "Move to left window" })
-vim.keymap.set("t", "<C-j>", "<C-\\><C-n><C-w>j", { desc = "Move to lower window" })
-vim.keymap.set("t", "<C-k>", "<C-\\><C-n><C-w>k", { desc = "Move to upper window" })
-vim.keymap.set("t", "<C-l>", "<C-\\><C-n><C-w>l", { desc = "Move to right window" })
-vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
-vim.keymap.set("t", "jj", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+vim.api.nvim_create_autocmd("TermOpen", {
+  callback = function(args)
+    -- Yazi needs consecutive j presses for navigation.
+    if vim.bo[args.buf].filetype == "yazi" then
+      return
+    end
+
+    local function map(key, action, desc)
+      vim.keymap.set("t", key, "<C-\\><C-n>" .. action, { buffer = args.buf, desc = desc })
+    end
+
+    map("<C-h>", "<C-w>h", "Move to left window")
+    map("<C-j>", "<C-w>j", "Move to lower window")
+    map("<C-k>", "<C-w>k", "Move to upper window")
+    map("<C-l>", "<C-w>l", "Move to right window")
+    map("<Esc>", "", "Exit terminal mode")
+    map("jj", "", "Exit terminal mode")
+  end,
+})
